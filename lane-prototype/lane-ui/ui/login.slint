@@ -1,3 +1,5 @@
+import { Theme } from "chrome.slint";
+
 export struct PrivacyOption {
     key: int,
     title: string,
@@ -28,14 +30,16 @@ export component AccountButton inherits Rectangle {
     in property <string> label;
     in property <string> description: root.label;
     in property <bool> primary;
+    in property <bool> flat;
     in property <bool> enabled: true;
     callback clicked;
     height: 40px;
     border-radius: 10px;
     border-width: 1px;
-    border-color: keys.has-focus ? #ffffff60 : transparent;
+    border-color: keys.has-focus ? (root.flat ? Theme.secondary : #ffffff60) : transparent;
     opacity: root.enabled ? 1 : 0.6;
-    background: primary ? (hit.has-hover ? #e4e4e7 : #d9d9dd) : (hit.has-hover ? #333335 : #29292b);
+    background: root.flat ? transparent
+        : root.primary ? (hit.has-hover ? #e4e4e7 : #d9d9dd) : (hit.has-hover ? #333335 : #29292b);
     animate background, border-color { duration: 150ms; }
     accessible-role: button;
     accessible-label: root.description;
@@ -44,11 +48,13 @@ export component AccountButton inherits Rectangle {
     forward-focus: keys;
 
     Text {
+        width: root.width - (root.flat ? 8px : 0px);
         text: root.label;
-        color: root.primary ? #111111 : #ffffffd9;
-        font-size: 13px;
-        font-weight: 600;
-        horizontal-alignment: center;
+        color: root.flat ? (hit.has-hover ? Theme.foreground : Theme.tertiary)
+            : root.primary ? #111111 : #ffffffd9;
+        font-size: root.flat ? 12px : 13px;
+        font-weight: root.flat ? 400 : 600;
+        horizontal-alignment: root.flat ? right : center;
         vertical-alignment: center;
     }
     keys := FocusScope {

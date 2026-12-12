@@ -4259,9 +4259,15 @@ export component MainWindow inherits Window {
             border-radius: 14px; background: search-box.panel-tint; clip: true;
             backdrop-blur: search-box.panel-blur;
             border-width: 1px; border-color: Theme.border.transparentize(0.6);
-            Text { x: 14px; y: 8px; height: 26px; text: "Recent searches"; color: Theme.foreground; font-size: 13px; font-weight: 600; }
-            AccountButton { x: parent.width - 96px; y: 6px; width: 84px; height: 28px;
-                label: "Clear all"; clicked => { App.clear-search-history(); }
+            Text {
+                x: 20px; y: 8px; height: 26px;
+                text: "Recent searches"; color: Theme.secondary;
+                font-family: "Inter"; font-size: 13px; font-weight: 500; letter-spacing: -0.325px;
+            }
+            AccountButton {
+                x: parent.width - 96px; y: 6px; width: 84px; height: 28px;
+                flat: true; label: "Clear"; description: "Clear all";
+                clicked => { App.clear-search-history(); }
             }
             ListView {
                 y: 40px; height: parent.height - self.y;
